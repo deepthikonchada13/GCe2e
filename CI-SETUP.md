@@ -28,6 +28,35 @@ single files the tests use by name. Commit the `test-data/` folder (about 42 MB,
 | `PLAYWRIGHT_WORKERS` | variable, optional | Parallel workers. Default `2`. Keep it low: the tests share data on QA |
 | `MS_USERNAME`, `MS_PASSWORD` | secrets, optional | Microsoft account **without MFA**, for unattended sign-in |
 
+## 2a. Create `AZURE_CREDENTIALS`
+
+The workflow signs in to Azure (to use Playwright Workspaces) with a service principal.
+`AZURE_CREDENTIALS` must be a JSON object with these four fields:
+
+```json
+{
+  "clientId": "<application (client) ID>",
+  "clientSecret": "<client secret value>",
+  "subscriptionId": "<subscription ID>",
+  "tenantId": "<directory (tenant) ID>"
+}
+```
+
+To create the service principal with the Azure CLI (needs permission to create app registrations and
+assign roles; otherwise ask your Azure admin):
+
+```
+az login
+az ad sp create-for-rbac --name "gc-playwright-ci" --role "Playwright Workspace Contributor" --scopes "<resource ID of your Playwright workspace>" --json-auth
+```
+
+The **Playwright Workspace Contributor** role is what allows running tests on the workspace.
+
+`--json-auth` prints exactly the JSON above. Paste the whole output as the `AZURE_CREDENTIALS` secret.
+The workspace resource ID is on the workspace's **Properties** (or **JSON View**) page in the Azure portal.
+
+The secret is not available to pull requests from forks, so those runs will fail at this step.
+
 ## 3. Create / refresh `PLAYWRIGHT_AUTH_STATE`
 
 A CI runner can't complete the Microsoft sign-in, so it reuses a session you create locally:

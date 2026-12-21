@@ -63,6 +63,29 @@ jobs:
             echo "::warning::PLAYWRIGHT_AUTH_STATE secret is not set; sign-in will need MS_USERNAME/MS_PASSWORD"
           fi
 
+      # Fails with a clear message if AZURE_CREDENTIALS is missing or incomplete (values are not printed)
+      - name: Check Azure credentials secret
+        env:
+          AZURE_CREDENTIALS: ${{ secrets.AZURE_CREDENTIALS }}
+        run: |
+          if [ -z "$AZURE_CREDENTIALS" ]; then
+            echo "::error::Secret AZURE_CREDENTIALS is not set for this repository (Settings > Secrets and variables > Actions). See CI-SETUP.md."
+            exit 1
+          fi
+          if ! echo "$AZURE_CREDENTIALS" | jq -e . > /dev/null 2>&1; then
+            echo "::error::Secret AZURE_CREDENTIALS is not valid JSON. It must be the JSON object shown in CI-SETUP.md."
+            exit 1
+          fi
+          missing=""
+          for key in clientId clientSecret subscriptionId tenantId; do
+            if [ -z "$(echo "$AZURE_CREDENTIALS" | jq -r --arg k "$key" '.[$k] // empty')" ]; then missing="$missing $key"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Secret AZURE_CREDENTIALS is missing:$missing"
+            exit 1
+          fi
+          echo "AZURE_CREDENTIALS has clientId, clientSecret, subscriptionId and tenantId"
+
       - name: Azure Login
         uses: azure/login@v2
         with:
