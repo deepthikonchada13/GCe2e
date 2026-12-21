@@ -1,4 +1,5 @@
 ﻿import { test } from '@playwright/test'
+import { dataPath, projectPath } from './helpers/paths.js'
 import { login } from './helpers/session.js'
 import fs from 'node:fs'
 import XLSX from 'xlsx'
@@ -6,11 +7,11 @@ import ExcelJS from 'exceljs'
 import path from 'node:path'
 import { fetchFeedCodes, fetchVideoCodes, loadPendingCodes, removePendingCodes, writeCodesToExcel, printExcelCodes, automationDataDir } from './helpers/codes.js'
 
-const mappedFeedsTemplate = 'C:\\Users\\DeepthiKonchada\\Downloads\\mapped-feeds-template.xlsx'
-const videoScheduleTemplate = 'C:\\Users\\DeepthiKonchada\\Downloads\\video-schedule-template.xlsx'
-const gmbCreativeDirectory = 'C:\\Users\\DeepthiKonchada\\Downloads\\GMB'
-const smCreativeDirectory = 'C:\\Users\\DeepthiKonchada\\Downloads\\SM'
-const creativeHistoryFile = 'C:\\Users\\DeepthiKonchada\\Downloads\\GC_New\\test-results\\creative-history.json'
+const mappedFeedsTemplate = dataPath('mapped-feeds-template.xlsx')
+const videoScheduleTemplate = dataPath('video-schedule-template.xlsx')
+const gmbCreativeDirectory = dataPath('GMB')
+const smCreativeDirectory = dataPath('SM')
+const creativeHistoryFile = projectPath('test-results', 'creative-history.json')
 
 // ─── Codes already uploaded in earlier runs ────────────────────────────────────
 

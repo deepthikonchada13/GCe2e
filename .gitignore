@@ -2,6 +2,10 @@ node_modules/
 test-results/
 playwright-report/
 allure-results/
+allure-report/
+allure-report-share/
+*-log.txt
 
-# Saved signed-in session (contains your login cookies) and local run data
-automation-data/auth.json
+# Local run data: saved signed-in session (login cookies) and saved code lists.
+# CI keeps its own copy between runs (see CI-SETUP.md). Never commit auth.json.
+automation-data/

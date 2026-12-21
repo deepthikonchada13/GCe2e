@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { dataPath } from './helpers/paths.js'
 import { login } from './helpers/session.js'
 
 test('test', async ({ page }) => {
@@ -11,7 +12,7 @@ test('test', async ({ page }) => {
   await page.locator('#userlist').click();
   await page.waitForTimeout(2000);
 
-  const imagePath = 'C:\\Users\\DeepthiKonchada\\Downloads\\PreCAREDIAGNOSTICS.png';
+  const imagePath = dataPath('PreCAREDIAGNOSTICS.png');
   const updateFooterButtons = page.locator('[data-social-media-type="facebook"]').getByText("Update Footer");
   // await page.waitForTimeout(2000);
   const count = await updateFooterButtons.count();

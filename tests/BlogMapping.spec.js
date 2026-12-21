@@ -1,7 +1,8 @@
 import { test } from '@playwright/test'
+import { dataPath } from './helpers/paths.js'
 import { login, openGenerateFeed, openBlogsList, mapUserToLatestBlog } from './helpers/blog.js'
 
-const mediaFile = 'C:\\Users\\DeepthiKonchada\\Downloads\\PreCAREDIAGNOSTICS.png'
+const mediaFile = dataPath('PreCAREDIAGNOSTICS.png')
 
 function getFutureSystemDateTime(daysAhead = 1) {
     const future = new Date()

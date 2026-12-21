@@ -1,10 +1,11 @@
 import fs from 'node:fs'
+import { dataPath, projectPath } from './paths.js'
 import path from 'node:path'
 import ExcelJS from 'exceljs'
 import XLSX from 'xlsx'
 
-export const mappedFeedsTemplate = 'C:\\Users\\DeepthiKonchada\\Downloads\\mapped-feeds-template.xlsx'
-export const videoScheduleTemplate = 'C:\\Users\\DeepthiKonchada\\Downloads\\video-schedule-template.xlsx'
+export const mappedFeedsTemplate = dataPath('mapped-feeds-template.xlsx')
+export const videoScheduleTemplate = dataPath('video-schedule-template.xlsx')
 
 export const codePatterns = {
     feed: /publish.?code/i,
@@ -124,7 +125,7 @@ export function keepCurrentMonthCodes(codes) {
 // Codes created by login.spec.js / VideoContetn.spec.js are recorded here.
 // MapRound.spec.js reads them, writes them to the Excel files, and clears them after upload.
 // Not in test-results/: Playwright empties that folder at the start of every run.
-export const automationDataDir = 'C:\\Users\\DeepthiKonchada\\Downloads\\GC_New\\automation-data'
+export const automationDataDir = projectPath('automation-data')
 const pendingCodesFile = path.join(automationDataDir, 'pending-codes.json')
 
 export function loadPendingCodes() {

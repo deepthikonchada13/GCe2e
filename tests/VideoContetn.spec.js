@@ -1,13 +1,14 @@
 import { test } from '@playwright/test'
+import { dataPath, projectPath } from './helpers/paths.js'
 import { login } from './helpers/session.js'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fetchVideoCodes, waitForNewCodes, addPendingCodes, extractCodes, keepCurrentMonthCodes, isKnownCode, syncPendingCodesToExcel, fetchAllMediaItems } from './helpers/codes.js'
 
-const downloadsDirectory = 'C:\\Users\\DeepthiKonchada\\Downloads'
-const videosDirectory = 'C:\\Users\\DeepthiKonchada\\Downloads\\Videos'
-const imagesDirectory = 'C:\\Users\\DeepthiKonchada\\Downloads\\ImagesVC'
-const mediaHistoryFile = 'C:\\Users\\DeepthiKonchada\\Downloads\\GC_New\\test-results\\video-media-history.json'
+const downloadsDirectory = dataPath()
+const videosDirectory = dataPath('Videos')
+const imagesDirectory = dataPath('ImagesVC')
+const mediaHistoryFile = projectPath('test-results', 'video-media-history.json')
 
 function getNextLocalFile(directory, extensions, historyKey) {
     const files = fs.readdirSync(directory)

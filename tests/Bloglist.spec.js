@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { dataPath } from './helpers/paths.js'
 import { login, mapUserToLatestBlog } from './helpers/blog.js';
 
 async function openBlogsList(page) {
@@ -83,7 +84,7 @@ test('Login in the portal @mapping', async ({ page }) => {
     await mapUserToLatestBlog(page, {
         plan: 'B2B',
         userId: '4409',
-        mediaFile: 'C:\\Users\\DeepthiKonchada\\Downloads\\PreCAREDIAGNOSTICS.png',
+        mediaFile: dataPath('PreCAREDIAGNOSTICS.png'),
     })
 });
 
@@ -124,7 +125,7 @@ test.skip('Blog publish @publish', async ({ page }) => {
 
     expect(response.status()).toBeLessThan(400)
 });
-test,skip('Blog mark manually publish @markmanuallypublish', async ({ page }) => {
+test.skip('Blog mark manually publish @markmanuallypublish', async ({ page }) => {
     test.setTimeout(120000)
     await login(page)
 

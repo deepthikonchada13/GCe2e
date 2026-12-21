@@ -27,11 +27,22 @@ setup('sign in', async ({ browser }) => {
     } else {
         if (state === 'sso') await page.getByRole('link', { name: /Sign in with organization/ }).click()
 
-        console.log('\n>>> Complete the Microsoft sign-in in the browser window (email, password, MFA if asked).')
-        console.log('>>> The tests continue automatically once the app has loaded. Waiting up to 10 minutes...\n')
-
         const host = new URL(BASE_URL).host
-        await page.waitForURL(url => url.host === host && !url.pathname.includes('/login'), { timeout: 10 * 60 * 1000 })
+        const backInApp = url => url.host === host && !url.pathname.includes('/login')
+
+        if (process.env.MS_USERNAME && process.env.MS_PASSWORD) {
+            // Unattended Microsoft sign-in (CI). Only works for an account without MFA.
+            await microsoftSignIn(page, process.env.MS_USERNAME, process.env.MS_PASSWORD)
+            await page.waitForURL(backInApp, { timeout: 2 * 60 * 1000 })
+        } else if (process.env.CI) {
+            throw new Error(
+                `No valid session for ${BASE_URL} and nobody can sign in on a CI runner. ` +
+                'Refresh the PLAYWRIGHT_AUTH_STATE secret (see CI-SETUP.md), or set MS_USERNAME/MS_PASSWORD for an account without MFA.')
+        } else {
+            console.log('\n>>> Complete the Microsoft sign-in in the browser window (email, password, MFA if asked).')
+            console.log('>>> The tests continue automatically once the app has loaded. Waiting up to 10 minutes...\n')
+            await page.waitForURL(backInApp, { timeout: 10 * 60 * 1000 })
+        }
         if ((await detectLoginState(page, 60000)) !== 'signed-in') {
             throw new Error(`Microsoft sign-in finished but ${BASE_URL} did not show the signed-in app`)
         }
@@ -43,3 +54,28 @@ setup('sign in', async ({ browser }) => {
     console.log(`Session saved to ${AUTH_FILE}`)
     await context.close()
 })
+
+// Fills the standard Microsoft (login.microsoftonline.com) sign-in pages
+async function microsoftSignIn(page, username, password) {
+    const next = page.locator('#idSIButton9')
+
+    const email = page.locator('input[name="loginfmt"]')
+    await email.waitFor({ state: 'visible', timeout: 60000 })
+    await email.fill(username)
+    await next.click()
+
+    const pass = page.locator('input[name="passwd"]')
+    await pass.waitFor({ state: 'visible', timeout: 60000 })
+    await pass.fill(password)
+    await next.click()
+
+    // "Stay signed in?" prompt (optional)
+    const staySignedIn = page.getByText('Stay signed in?')
+    if (await staySignedIn.isVisible({ timeout: 10000 }).catch(() => false)) await next.click()
+
+    // MFA or another challenge can't be completed unattended
+    const mfa = page.getByText(/Approve sign in request|Enter code|Verify your identity|More information required/i)
+    if (await mfa.first().isVisible({ timeout: 5000 }).catch(() => false)) {
+        throw new Error('Microsoft asked for MFA, which cannot be completed in CI. Use the PLAYWRIGHT_AUTH_STATE secret instead.')
+    }
+}

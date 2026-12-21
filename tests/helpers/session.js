@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import { projectPath } from './paths.js'
 import path from 'node:path'
 
 // One place for the environment. Override with:  $env:BASE_URL = 'https://qa-growth-services.whitecoats.com'
@@ -6,7 +7,7 @@ export const BASE_URL = (process.env.BASE_URL || 'https://qa-growth-services2.wh
 
 // Saved signed-in session (cookies). Created by tests/auth.setup.js. Contains your login session:
 // don't share or commit it.
-export const AUTH_FILE = path.join('C:\\Users\\DeepthiKonchada\\Downloads\\GC_New', 'automation-data', 'auth.json')
+export const AUTH_FILE = path.join(projectPath(), 'automation-data', 'auth.json')
 
 // Only used on environments with the old username/password form (qa-growth-services)
 const USERNAME = process.env.GC_USERNAME || 'deepthikkk@gmail.com'

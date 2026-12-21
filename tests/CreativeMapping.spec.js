@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { dataPath } from './helpers/paths.js'
 import { login } from './helpers/session.js'
 
 // The sidebar is collapsed, so "New Merge" is hidden until the menu is hovered/expanded.
@@ -49,7 +50,7 @@ test('test', async ({ page }) => {
     const creativeInput = page.locator('#creatives-input')
     await creativeInput.waitFor({ state: 'attached', timeout: 30000 })
 
-    const exactCreativePath = 'C:\\Users\\DeepthiKonchada\\Downloads\\Paediatrics\\janamashtami_pediatrics.jpg'
+    const exactCreativePath = dataPath('Paediatrics', 'janamashtami_pediatrics.jpg')
     await creativeInput.setInputFiles(exactCreativePath)
 
     await page.getByText('janamashtami_pediatrics.jpg', { exact: true })
@@ -59,7 +60,7 @@ test('test', async ({ page }) => {
 
     const excelInput = page.locator('#excel-input')
     await excelInput.evaluate((input) => input.setAttribute('accept', '*/*'))
-    await excelInput.setInputFiles("C:\\Users\\DeepthiKonchada\\Downloads\\Excel\\doctormergetemplate1.xlsx");
+    await excelInput.setInputFiles(dataPath('Excel', 'doctormergetemplate1.xlsx'));
 
     const mergeButton = page.locator('#merge-btn')
     await mergeButton.waitFor({ state: 'visible', timeout: 30000 })

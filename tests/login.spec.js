@@ -1,12 +1,13 @@
 import { test } from '@playwright/test'
+import { dataPath, projectPath } from './helpers/paths.js'
 import { login } from './helpers/session.js'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fetchFeedCodes, waitForNewCodes, addPendingCodes, extractCodes, keepCurrentMonthCodes, syncPendingCodesToExcel } from './helpers/codes.js'
 
-const gmbDirectory = 'C:\\Users\\DeepthiKonchada\\Downloads\\GMB'
-const metaDirectory = 'C:\\Users\\DeepthiKonchada\\Downloads\\SM'
-const imageHistoryFile = 'C:\\Users\\DeepthiKonchada\\Downloads\\GC_New\\test-results\\image-history.json'
+const gmbDirectory = dataPath('GMB')
+const metaDirectory = dataPath('SM')
+const imageHistoryFile = projectPath('test-results', 'image-history.json')
 
 function getNextLocalImage(directory, historyKey) {
   const imageExtensions = new Set(['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp'])

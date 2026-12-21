@@ -1,0 +1,93 @@
+name: Playwright Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  # Run it by hand from the Actions tab
+  workflow_dispatch:
+
+# The tests change shared data on QA (create, map, delete), so never run two at once
+concurrency:
+  group: playwright-qa
+  cancel-in-progress: false
+
+jobs:
+  test:
+    timeout-minutes: 90
+    runs-on: ubuntu-latest
+
+    env:
+      CI: 'true'
+      # Environment under test (repository variable; defaults to qa-growth-services2)
+      BASE_URL: ${{ vars.BASE_URL || 'https://qa-growth-services2.whitecoats.com' }}
+      # Upload files committed to the repo instead of the local Downloads folder
+      TEST_DATA_DIR: test-data
+      PLAYWRIGHT_SERVICE_URL: ${{ vars.PLAYWRIGHT_SERVICE_URL }}
+      # Optional: Microsoft account without MFA for unattended sign-in
+      MS_USERNAME: ${{ secrets.MS_USERNAME }}
+      MS_PASSWORD: ${{ secrets.MS_PASSWORD }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Codes already mapped/uploaded in earlier runs (automation-data/*.json), so runs don't reuse them
+      - name: Restore saved code lists
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            automation-data/*.json
+            !automation-data/auth.json
+          key: automation-data-${{ github.run_id }}
+          restore-keys: automation-data-
+
+      # Saved signed-in session, created locally (see CI-SETUP.md)
+      - name: Write saved session
+        env:
+          PLAYWRIGHT_AUTH_STATE: ${{ secrets.PLAYWRIGHT_AUTH_STATE }}
+        run: |
+          mkdir -p automation-data
+          if [ -n "$PLAYWRIGHT_AUTH_STATE" ]; then
+            echo "$PLAYWRIGHT_AUTH_STATE" | base64 --decode > automation-data/auth.json
+          else
+            echo "::warning::PLAYWRIGHT_AUTH_STATE secret is not set; sign-in will need MS_USERNAME/MS_PASSWORD"
+          fi
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Run Playwright tests
+        run: npx playwright test --config=playwright.service.config.js --workers=${{ vars.PLAYWRIGHT_WORKERS || '2' }}
+
+      - name: Save code lists for the next run
+        if: ${{ !cancelled() }}
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            automation-data/*.json
+            !automation-data/auth.json
+          key: automation-data-${{ github.run_id }}
+
+      - name: Remove saved session
+        if: ${{ always() }}
+        run: rm -f automation-data/auth.json
+
+      - name: Upload Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 30
