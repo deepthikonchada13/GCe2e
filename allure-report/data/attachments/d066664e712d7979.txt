@@ -1,0 +1,5 @@
+Mapping user to blog 654: Dentistry EN_B_DEN_CN34_V15 Oral Cancer Screening Methods: What the General Publ
+Selected user: V V Dental Hospital (Practice Growth (Group) (2024))
+Save request: POST https://qa-growth-services.whitecoats.com/blogs/update-blog/654 -> 200
+Dialog message: Blog updated successfully!
+Blog 654 is now mapped to V V Dental Hospital (4409)

@@ -1,0 +1,8 @@
+Mapping user to blog 657: Dentistry EN_B_DEN_CN36_V17 Common Signs and Symptoms of Gingivitis Draft
+Selected user: V V Dental Hospital (Practice Growth (Group) (2024))
+Save request: POST https://qa-growth-services.whitecoats.com/blogs/update-blog/657 -> 409
+Dialog message: Failed to update blog. Please try again.
+Slug already used on this website, retrying with slug "common-signs-and-symptoms-of-gingivitis-e5joi"
+Save request: POST https://qa-growth-services.whitecoats.com/blogs/update-blog/657 -> 200
+Dialog message: Blog updated successfully!
+Blog 657 is now mapped to V V Dental Hospital (4409)

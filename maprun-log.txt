@@ -1,0 +1,78 @@
+
+Running 10 tests using 1 worker
+
+[1/10] [auth] › tests\auth.setup.js:9:6 › sign in
+[auth] › tests\auth.setup.js:9:6 › sign in
+
+>>> Complete the Microsoft sign-in in the browser window (email, password, MFA if asked).
+
+>>> The tests continue automatically once the app has loaded. Waiting up to 10 minutes...
+
+
+Signed in to https://qa-growth-services2.whitecoats.com
+
+Session saved to C:\Users\DeepthiKonchada\Downloads\GC_New\automation-data\auth.json
+
+[2/10] [setup-feed] › tests\login.spec.js:57:5 › Login in the portal
+[setup-feed] › tests\login.spec.js:57:5 › Login in the portal
+Fetched 97 feed codes from Feed List (13 page(s))
+
+Dialog message: Feed created successfully with code: Y26_M12_C_GP_AC_CN26_A_V12
+
+New feed code(s) created: Y26_M12_C_GP_AC_CN26_A_V12
+
+
+[PE Mapped Feeds] Excel C:\Users\DeepthiKonchada\Downloads\mapped-feeds-template.xlsx now contains 13 code(s):
+
+  1. Y26_M11_C_GP_AC_CN23_A_V52
+
+  2. Y26_M12_C_GP_AC_CN26_A_V1
+
+  3. Y26_M12_C_GP_AC_CN26_A_V2
+
+  4. Y26_M12_C_GP_AC_CN26_A_V3
+
+  5. Y26_M12_C_GP_AC_CN26_A_V4
+
+  6. Y26_M12_C_GP_AC_CN26_A_V5
+
+  7. Y26_M12_C_GP_AC_CN26_A_V6
+
+  8. Y26_M12_C_GP_AC_CN26_A_V7
+
+  9. Y26_M12_C_GP_AC_CN26_A_V8
+
+  10. Y26_M12_C_GP_AC_CN26_A_V9
+
+  11. Y26_M12_C_GP_AC_CN26_A_V10
+
+  12. Y26_M12_C_GP_AC_CN26_A_V11
+
+  13. Y26_M12_C_GP_AC_CN26_A_V12
+
+
+
+[3/10] [setup-video] › tests\VideoContetn.spec.js:57:5 › Login in the portal
+  1) [setup-video] › tests\VideoContetn.spec.js:57:5 › Login in the portal ─────────────────────────
+
+    Error: Not signed in to https://qa-growth-services2.whitecoats.com: the saved Microsoft session is missing or expired. Run:  npx playwright test --project=auth --headed  and complete the Microsoft sign-in in the browser.
+
+       at tests\helpers\session.js:48
+
+      46 |     if (state === 'password') return signInWithPassword(page)
+      47 |
+    > 48 |     throw new Error(
+         |           ^
+      49 |         `Not signed in to ${BASE_URL}: the saved Microsoft session is missing or expired. ` +
+      50 |         'Run:  npx playwright test --project=auth --headed  and complete the Microsoft sign-in in the browser.' +
+      51 |         (fs.existsSync(AUTH_FILE) ? '' : ` (${AUTH_FILE} does not exist yet)`))
+        at login (C:\Users\DeepthiKonchada\Downloads\GC_New\tests\helpers\session.js:48:11)
+        at C:\Users\DeepthiKonchada\Downloads\GC_New\tests\VideoContetn.spec.js:65:5
+
+    Error Context: test-results\tests-VideoContetn-Login-in-the-portal-setup-video\error-context.md
+
+
+  1 failed
+    [setup-video] › tests\VideoContetn.spec.js:57:5 › Login in the portal ──────────────────────────
+  7 did not run
+  2 passed (1.2m)

@@ -1,0 +1,6 @@
+Fetched 9 video codes from Content Media List
+
+[Video Schedule] Excel C:\Users\DeepthiKonchada\Downloads\video-schedule-template.xlsx now contains 2 code(s):
+  1. Y26_M11_V_GP_CN20_V7
+  2. Y26_M11_V_GP_CN20_V8
+

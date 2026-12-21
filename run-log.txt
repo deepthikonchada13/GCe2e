@@ -1,0 +1,266 @@
+
+Running 19 tests using 1 worker
+
+[1/19] [other] › tests\BlogGenrator.spec.js:3:5 › Login in the portal
+[2/19] [other] › tests\Bloglist.spec.js:79:5 › Login in the portal @mapping
+[3/19] [other] › tests\Bloglist.spec.js:123:5 › Blog download @download
+[4/19] [other] › tests\Bloglist.spec.js:137:5 › Blog publish @publish
+[5/19] [other] › tests\Bloglist.spec.js:160:5 › Blog mark manually publish @markmanuallypublish
+  1) [other] › tests\Bloglist.spec.js:160:5 › Blog mark manually publish @markmanuallypublish ──────
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.check: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('checkbox', { name: 'Mark as Manually Published' })
+        - locator resolved to <input disabled type="checkbox" class="form-check-input" id="mark-as-used-checkbox"/>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is not stable
+      2 × retrying click action
+          - waiting 100ms
+          - waiting for element to be visible, enabled and stable
+          - element is not enabled
+      72 × retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is not enabled
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is not stable
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is not enabled
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is not stable
+      89 × retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is not enabled
+      - retrying click action
+        - waiting 500ms
+
+
+      167 |
+      168 |     await openEditLatestBlog(page)
+    > 169 |     await page.getByRole('checkbox', { name: 'Mark as Manually Published' }).check()
+          |                                                                              ^
+      170 |
+      171 |     page.once('dialog', dialog => dialog.accept().catch(() => {}))
+      172 |     await page.getByRole('button', { name: 'Confirm', exact: true }).click()
+        at C:\Users\DeepthiKonchada\Downloads\GC_New\tests\Bloglist.spec.js:169:78
+
+    Error Context: test-results\tests-Bloglist-Blog-mark-m-ca03d-publish-markmanuallypublish-other\error-context.md
+
+
+[6/19] [other] › tests\Bloglist.spec.js:189:5 › Blog delete @delete
+[7/19] [other] › tests\BlogMapping.spec.js:43:5 › Login in the portal
+[8/19] [other] › tests\BlogMapping.spec.js:87:5 › Login and Search blogs and do a schedule
+  2) [other] › tests\BlogMapping.spec.js:87:5 › Login and Search blogs and do a schedule ───────────
+
+    Error: locator.click: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('button', { name: 'Schedule', exact: true })
+        - locator resolved to <button disabled id="scheduleSelected" class="btn btn-primary publish_button">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        81 × waiting for element to be visible, enabled and stable
+           - element is not enabled
+         - retrying click action
+           - waiting 500ms
+
+
+      108 |     await userOption.click()
+      109 |     await page.locator('#selectAll').check();
+    > 110 |     await page.getByRole('button', { name: 'Schedule', exact: true }).click();
+          |                                                                       ^
+      111 |
+      112 |     const scheduleModal = page.getByLabel('Schedule Blogs')
+      113 |     await scheduleModal.waitFor({ state: 'visible', timeout: 30000 })
+        at C:\Users\DeepthiKonchada\Downloads\GC_New\tests\BlogMapping.spec.js:110:71
+
+    Error Context: test-results\tests-BlogMapping-Login-and-Search-blogs-and-do-a-schedule-other\error-context.md
+
+
+[9/19] [other] › tests\CreativeMapping.spec.js:3:5 › test
+  3) [other] › tests\CreativeMapping.spec.js:3:5 › test ────────────────────────────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('link', { name: 'New Merge' })
+        - waiting for "https://qa-growth-services.whitecoats.com/feed" navigation to finish...
+        - navigated to "https://qa-growth-services.whitecoats.com/feed"
+
+
+       7 |     await page.getByRole('button', { name: 'Sign In' }).click();
+       8 |     await page.getByRole('button', { name: 'Creative Merging' }).click();
+    >  9 |     await page.getByRole('link', { name: 'New Merge' }).click();
+         |                                                         ^
+      10 |     const mergeNameInput = page.locator('#occasion-name')
+      11 |     await mergeNameInput.waitFor({ state: 'visible', timeout: 30000 })
+      12 |     await mergeNameInput.click()
+        at C:\Users\DeepthiKonchada\Downloads\GC_New\tests\CreativeMapping.spec.js:9:57
+
+    Error Context: test-results\tests-CreativeMapping-test-other\error-context.md
+
+
+[10/19] [other] › tests\users.spec.js:3:5 › test
+  4) [other] › tests\users.spec.js:3:5 › test ──────────────────────────────────────────────────────
+
+    Error: locator.click: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('button', { name: 'Users' })
+        - waiting for "https://login.microsoftonline.com/13085c86-4bcb-460a-a6f0-b373421c6323/oauth2/authorize?client_id=d7527e98-4cfb-4b2f-8d8e-b7b7822b20e8&redirect_uri=https%3A%2F%2Fwc-openid-identityweb.azurewebsites.n…" navigation to finish...
+        - navigated to "https://login.microsoftonline.com/13085c86-4bcb-460a-a6f0-b373421c6323/oauth2/authorize?client_id=d7527e98-4cfb-4b2f-8d8e-b7b7822b20e8&redirect_uri=https%3A%2F%2Fwc-openid-identityweb.azurewebsites.n…"
+
+
+       8 |   // await page.getByRole('textbox', { name: 'Password:' }).fill('Admin@123');
+       9 |   // await page.getByRole('button', { name: 'Sign In' }).click();
+    > 10 |   await page.getByRole('button', { name: 'Users' }).click();
+         |                                                     ^
+      11 |   await page.locator('#userlist').click();
+      12 |   await page.waitForTimeout(2000);
+      13 |
+        at C:\Users\DeepthiKonchada\Downloads\GC_New\tests\users.spec.js:10:53
+
+    Error Context: test-results\tests-users-test-other\error-context.md
+
+
+[11/19] [setup-feed] › tests\login.spec.js:56:5 › Login in the portal
+[setup-feed] › tests\login.spec.js:56:5 › Login in the portal
+Fetched 10 feed codes from Feed List
+
+Dialog message: Feed created successfully with code: Y26_M11_C_GP_AC_CN23_A_V38
+
+New feed code(s) created: Y26_M11_C_GP_AC_CN23_A_V38
+
+
+[PE Mapped Feeds] Excel C:\Users\DeepthiKonchada\Downloads\mapped-feeds-template.xlsx now contains 1 code(s):
+
+  1. Y26_M11_C_GP_AC_CN23_A_V38
+
+
+
+[12/19] [setup-video] › tests\VideoContetn.spec.js:55:5 › Login in the portal
+[setup-video] › tests\VideoContetn.spec.js:55:5 › Login in the portal
+Fetched 9 video codes from Content Media List
+
+Video submit result: Edit Video Content × Business-to-Business (B2B) Business-to-Consumer (B2C) Business-to-Diagnostics (B2D) General Custom Choose a Specialty Acupuncture Aesthetic Gynecology Anaes & critical care Andrology Asian Spine Hospital Ayurveda Cardiology Cosmetology Dentistry Dermatology Dermatosurgery Diabet
+
+New video code(s) created: Y26_M11_V_GP_CN20_V7
+
+
+[Video Schedule] Excel C:\Users\DeepthiKonchada\Downloads\video-schedule-template.xlsx now contains 1 code(s):
+
+  1. Y26_M11_V_GP_CN20_V7
+
+
+
+[13/19] [mapround] › tests\MapRound.spec.js:304:5 › test @singlefeed
+[mapround] › tests\MapRound.spec.js:304:5 › test @singlefeed
+Fetched 10 feed codes from Feed List
+
+Mapped feed code: Y26_M11_C_GP_AC_CN23_A_V32
+
+[14/19] [mapround] › tests\MapRound.spec.js:340:5 › PEexcel upload @excel
+[mapround] › tests\MapRound.spec.js:340:5 › PEexcel upload @excel
+Fetched 10 feed codes from Feed List
+
+
+[PE Mapped Feeds] Excel C:\Users\DeepthiKonchada\Downloads\mapped-feeds-template.xlsx now contains 1 code(s):
+
+  1. Y26_M11_C_GP_AC_CN23_A_V38
+
+
+
+Uploaded 1 feed code(s): Y26_M11_C_GP_AC_CN23_A_V38
+
+[15/19] [mapround] › tests\MapRound.spec.js:392:5 › Video test @videomanual
+[mapround] › tests\MapRound.spec.js:392:5 › Video test @videomanual
+Fetched 9 video codes from Content Media List
+
+Mapped video code: Y26_M08_V_GP_CN23_V1
+
+[16/19] [mapround] › tests\MapRound.spec.js:442:5 › excel upload @videoexcel
+[mapround] › tests\MapRound.spec.js:442:5 › excel upload @videoexcel
+Fetched 9 video codes from Content Media List
+
+Not on the Content Media List yet (still uploading): Y26_M11_V_GP_CN20_V7
+
+
+[Video Schedule] Excel C:\Users\DeepthiKonchada\Downloads\video-schedule-template.xlsx now contains 1 code(s):
+
+  1. Y26_M11_V_GP_CN20_V7
+
+
+
+  5) [mapround] › tests\MapRound.spec.js:442:5 › excel upload @videoexcel ──────────────────────────
+
+    Error: locator.click: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByLabel('Excel Upload').locator('label').filter({ hasText: 'Skip Intro & Outro' })
+        - locator resolved to <label for="skip-intro-outro" class="custom-control-label">…</label>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        30 × waiting for element to be visible, enabled and stable
+           - element is not visible
+         - retrying click action
+           - waiting 500ms
+
+
+      481 |     await page.getByRole('button', { name: 'Excel File' }).setInputFiles(videoScheduleTemplate)
+      482 |     await page.pause()
+    > 483 |     await page.getByLabel('Excel Upload').locator('label').filter({ hasText: 'Skip Intro & Outro' }).click()
+          |                                                                                                      ^
+      484 |
+      485 |     // 6. Mark as uploaded and clear from the pending list
+      486 |     markVideoCodesAsUploaded(codesToWrite)
+        at C:\Users\DeepthiKonchada\Downloads\GC_New\tests\MapRound.spec.js:483:102
+
+    Error Context: test-results\tests-MapRound-excel-upload-videoexcel-mapround\error-context.md
+
+
+[17/19] [mapround] › tests\MapRound.spec.js:491:5 › Edit Mapped feed @editfeed
+[mapround] › tests\MapRound.spec.js:491:5 › Edit Mapped feed @editfeed
+Fetched 10 feed codes from Feed List
+
+Mapped feed code: Y26_M11_C_GP_AC_CN23_A_V31
+
+[18/19] [mapround] › tests\MapRound.spec.js:527:5 › Edit Mapped feed and upload new creative @editfeed
+[mapround] › tests\MapRound.spec.js:527:5 › Edit Mapped feed and upload new creative @editfeed
+Uploaded GMB creative: C:\Users\DeepthiKonchada\Downloads\GMB\SonicaRaju.jpg
+
+Uploaded SM creative: C:\Users\DeepthiKonchada\Downloads\SM\Dr.Akshitha-Bakhetia-1.jpg
+
+[19/19] [mapround] › tests\MapRound.spec.js:547:5 › Edit Mapped feed with schedule date @editfeed
+  5 failed
+    [other] › tests\Bloglist.spec.js:160:5 › Blog mark manually publish @markmanuallypublish ───────
+    [other] › tests\BlogMapping.spec.js:87:5 › Login and Search blogs and do a schedule ────────────
+    [other] › tests\CreativeMapping.spec.js:3:5 › test ─────────────────────────────────────────────
+    [other] › tests\users.spec.js:3:5 › test ───────────────────────────────────────────────────────
+    [mapround] › tests\MapRound.spec.js:442:5 › excel upload @videoexcel ───────────────────────────
+  14 passed (9.4m)

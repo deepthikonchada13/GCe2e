@@ -1,0 +1,7 @@
+Fetched 85 feed codes from Feed List (11 page(s))
+
+[PE Mapped Feeds] Excel C:\Users\DeepthiKonchada\Downloads\mapped-feeds-template.xlsx now contains 2 code(s):
+  1. Y26_M11_C_GP_AC_CN23_A_V41
+  2. Y26_M11_C_GP_AC_CN23_A_V42
+
+Uploaded 2 feed code(s): Y26_M11_C_GP_AC_CN23_A_V41, Y26_M11_C_GP_AC_CN23_A_V42

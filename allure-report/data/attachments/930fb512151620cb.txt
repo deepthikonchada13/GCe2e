@@ -1,0 +1,5 @@
+Mapping user to blog 660: Dentistry EN_B_DEN_CN34_V18 How Dentists Screen for Oral Cancer: Early Detection
+Selected user: V V Dental Hospital (Practice Growth (Group) (2024))
+Save request: POST https://qa-growth-services.whitecoats.com/blogs/update-blog/660 -> 200
+Dialog message: Blog updated successfully!
+Blog 660 is now mapped to V V Dental Hospital (4409)

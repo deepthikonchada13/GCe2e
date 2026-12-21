@@ -1,0 +1,5 @@
+Mapping user to blog 652: Dentistry EN_B_DEN_CN36_V15 Common Signs and Symptoms of Gingivitis: How to Reco
+Selected user: V V Dental Hospital (Practice Growth (Group) (2024))
+Save request: POST https://qa-growth-services.whitecoats.com/blogs/update-blog/652 -> 200
+Dialog message: Blog updated successfully!
+Blog 652 is now mapped to V V Dental Hospital (4409)

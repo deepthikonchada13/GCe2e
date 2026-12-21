@@ -1,0 +1,5 @@
+Mapping user to blog 655: Dentistry EN_B_DEN_CN34_V16 Oral Cancer Risk Factors: What the General Public Ne
+Selected user: V V Dental Hospital (Practice Growth (Group) (2024))
+Save request: POST https://qa-growth-services.whitecoats.com/blogs/update-blog/655 -> 200
+Dialog message: Blog updated successfully!
+Blog 655 is now mapped to V V Dental Hospital (4409)

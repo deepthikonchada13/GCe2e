@@ -1,0 +1,12 @@
+Listing tests:
+  [auth] › tests\auth.setup.js:9:6 › sign in
+  [setup-feed] › tests\login.spec.js:57:5 › Login in the portal
+  [setup-video] › tests\VideoContetn.spec.js:57:5 › Login in the portal
+  [mapround] › tests\MapRound.spec.js:323:5 › test @singlefeed
+  [mapround] › tests\MapRound.spec.js:358:5 › PEexcel upload @excel
+  [mapround] › tests\MapRound.spec.js:410:5 › Video test @videomanualnew
+  [mapround] › tests\MapRound.spec.js:460:5 › excel upload @videoexcel
+  [mapround] › tests\MapRound.spec.js:509:5 › Edit Mapped feed @editfeed
+  [mapround] › tests\MapRound.spec.js:543:5 › Edit Mapped feed and upload new creative @editfeed
+  [mapround] › tests\MapRound.spec.js:563:5 › Edit Mapped feed with schedule date @editfeed
+Total: 10 tests in 4 files

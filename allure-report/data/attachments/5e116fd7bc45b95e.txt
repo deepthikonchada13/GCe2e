@@ -1,0 +1,5 @@
+Mapping user to blog 658: Dentistry EN_B_DEN_CN36_V18 How to Prevent Gingivitis at Home: Tips for Healthy 
+Selected user: V V Dental Hospital (Practice Growth (Group) (2024))
+Save request: POST https://qa-growth-services.whitecoats.com/blogs/update-blog/658 -> 200
+Dialog message: Blog updated successfully!
+Blog 658 is now mapped to V V Dental Hospital (4409)

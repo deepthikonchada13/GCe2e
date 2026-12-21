@@ -1,0 +1,27 @@
+Fetched 9 video codes from Content Media List
+Video submit result: Edit Video Content × Business-to-Business (B2B) Business-to-Consumer (B2C) Business-to-Diagnostics (B2D) General Custom Choose a Specialty Acupuncture Aesthetic Gynecology Anaes & critical care Andrology Asian Spine Hospital Ayurveda Cardiology Cosmetology Dentistry Dermatology Dermatosurgery Diabet
+Fetched 9 video codes from Content Media List
+Fetched 9 video codes from Content Media List
+Fetched 9 video codes from Content Media List
+Fetched 9 video codes from Content Media List
+Fetched 9 video codes from Content Media List
+Fetched 9 video codes from Content Media List
+Fetched 9 video codes from Content Media List
+Fetched 9 video codes from Content Media List
+Fetched 19 video codes from Content Media List
+New video code(s) created: Y26_M08_V_GP_CN16_V1, Y26_M08_R_GP_CN7_V1, Y26_M08_V_GP_CN26_V2, Y26_M08_R_GP_CN7_V2, Y26_M08_V_GP_CN4_V1, Y26_M08_R_GP_CN7_V3, Y26_M08_R_AP_CN8_V1, Y26_M08_V_GP_CN26_V3, Y26_M08_R_GP_CN26_V2, Y26_M08_V_GP_CN26_V4
+
+[Video Schedule] Excel C:\Users\DeepthiKonchada\Downloads\video-schedule-template.xlsx now contains 12 code(s):
+  1. Y26_M11_V_GP_CN20_V7
+  2. Y26_M11_V_GP_CN20_V8
+  3. Y26_M08_V_GP_CN16_V1
+  4. Y26_M08_R_GP_CN7_V1
+  5. Y26_M08_V_GP_CN26_V2
+  6. Y26_M08_R_GP_CN7_V2
+  7. Y26_M08_V_GP_CN4_V1
+  8. Y26_M08_R_GP_CN7_V3
+  9. Y26_M08_R_AP_CN8_V1
+  10. Y26_M08_V_GP_CN26_V3
+  11. Y26_M08_R_GP_CN26_V2
+  12. Y26_M08_V_GP_CN26_V4
+

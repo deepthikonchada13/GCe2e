@@ -1,0 +1,8 @@
+Fetched 84 feed codes from Feed List (11 page(s))
+Dialog message: Feed created successfully with code: Y26_M11_C_GP_AC_CN23_A_V42
+New feed code(s) created: Y26_M11_C_GP_AC_CN23_A_V42
+
+[PE Mapped Feeds] Excel C:\Users\DeepthiKonchada\Downloads\mapped-feeds-template.xlsx now contains 2 code(s):
+  1. Y26_M11_C_GP_AC_CN23_A_V41
+  2. Y26_M11_C_GP_AC_CN23_A_V42
+
