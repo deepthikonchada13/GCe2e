@@ -3,6 +3,14 @@ import { createAzurePlaywrightConfig, ServiceOS } from '@azure/playwright'
 import { DefaultAzureCredential } from '@azure/identity'
 import config from './playwright.config.js'
 
+// A space or line break pasted into the variable ends up in the browser URL ("/browsers%20" -> 400 Bad Request)
+if (process.env.PLAYWRIGHT_SERVICE_URL) {
+  process.env.PLAYWRIGHT_SERVICE_URL = process.env.PLAYWRIGHT_SERVICE_URL.trim()
+}
+if (!process.env.PLAYWRIGHT_SERVICE_URL) {
+  throw new Error('PLAYWRIGHT_SERVICE_URL is not set. Copy the browser endpoint (wss://...) from your Playwright workspace in the Azure portal.')
+}
+
 /* Learn more about service configuration at https://aka.ms/pww/docs/config */
 export default defineConfig(
   config,

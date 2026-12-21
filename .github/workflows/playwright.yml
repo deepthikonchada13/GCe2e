@@ -24,7 +24,6 @@ jobs:
       BASE_URL: ${{ vars.BASE_URL || 'https://qa-growth-services2.whitecoats.com' }}
       # Upload files committed to the repo instead of the local Downloads folder
       TEST_DATA_DIR: test-data
-      PLAYWRIGHT_SERVICE_URL: ${{ vars.PLAYWRIGHT_SERVICE_URL }}
       # Optional: Microsoft account without MFA for unattended sign-in
       MS_USERNAME: ${{ secrets.MS_USERNAME }}
       MS_PASSWORD: ${{ secrets.MS_PASSWORD }}
@@ -92,7 +91,16 @@ jobs:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
 
       - name: Run Playwright tests
-        run: npx playwright test --config=playwright.service.config.js --workers=${{ vars.PLAYWRIGHT_WORKERS || '2' }}
+        env:
+          RAW_SERVICE_URL: ${{ vars.PLAYWRIGHT_SERVICE_URL }}
+        run: |
+          # Remove any spaces or line breaks pasted into the variable (they break the browser URL)
+          export PLAYWRIGHT_SERVICE_URL="$(printf '%s' "$RAW_SERVICE_URL" | tr -d '[:space:]')"
+          if [ -z "$PLAYWRIGHT_SERVICE_URL" ]; then
+            echo "::error::Repository variable PLAYWRIGHT_SERVICE_URL is not set (Settings > Secrets and variables > Actions > Variables)."
+            exit 1
+          fi
+          npx playwright test --config=playwright.service.config.js --workers=${{ vars.PLAYWRIGHT_WORKERS || '2' }}
 
       - name: Save code lists for the next run
         if: ${{ !cancelled() }}
