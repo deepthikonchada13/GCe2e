@@ -32,6 +32,33 @@ export async function login(page) {
 
     console.log('=================================')
 
+    console.log('========== PAGE DIAGNOSTICS ==========')
+
+console.log('Page URL:', page.url())
+console.log('Page title:', await page.title())
+
+console.log(
+    'Body text:',
+    (await page.locator('body').innerText()).slice(0, 2000)
+)
+
+console.log(
+    'Feeds button:',
+    await page.getByRole('button', { name: /Feeds/i }).count()
+)
+
+console.log(
+    'Feeds text:',
+    await page.getByText('Feeds', { exact: true }).count()
+)
+
+console.log(
+    'All buttons:',
+    await page.getByRole('button').allTextContents()
+)
+
+console.log('======================================')
+
     if (state === 'signed-in') return
 
     if (state === 'password') {
