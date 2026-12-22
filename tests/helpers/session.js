@@ -69,52 +69,42 @@ console.log('======================================')
         `Not signed in to ${BASE_URL}. Login state: ${state}.`
     )
 }
-export async function detectLoginState(page, timeout = 20000) {
+export async function detectLoginState(page, timeout = 30000) {
+    await page.locator('body').waitFor({
+        state: 'visible',
+        timeout
+    })
+
+    const bodyText = await page.locator('body').innerText()
+
+    console.log('Checking WhiteCoats login state...')
+
+    // Authenticated WhiteCoats dashboard
+    if (
+        bodyText.includes('Dashboard Home') &&
+        bodyText.includes('OAuth & Publishing Stats Dashboard')
+    ) {
+        console.log('Authenticated WhiteCoats dashboard detected.')
+        return 'signed-in'
+    }
+
+    // Microsoft SSO login
     const ssoLink = page.getByRole('link', {
         name: /Sign in with organization/i
     })
-
-    const usernameBox = page.getByRole('textbox', {
-        name: 'Username:'
-    })
-
-    const feedsButton = page.getByRole('button', {
-        name: /Feeds/i
-    })
-
-    const blogsHeading = page.getByRole('heading', {
-        name: 'Blogs',
-        exact: true
-    })
-
-    const dashboardHeading = page.getByRole('heading', {
-        name: 'Dashboard',
-        exact: true
-    })
-
-    await Promise.race([
-        ssoLink.waitFor({ state: 'visible', timeout }).catch(() => {}),
-        usernameBox.waitFor({ state: 'visible', timeout }).catch(() => {}),
-        feedsButton.waitFor({ state: 'visible', timeout }).catch(() => {}),
-        blogsHeading.waitFor({ state: 'visible', timeout }).catch(() => {}),
-        dashboardHeading.waitFor({ state: 'visible', timeout }).catch(() => {})
-    ])
 
     if (await ssoLink.isVisible().catch(() => false)) {
         return 'sso'
     }
 
+    // Application username/password login
+    const usernameBox = page.getByRole('textbox', {
+        name: 'Username:'
+    })
+
     if (await usernameBox.isVisible().catch(() => false)) {
         return 'password'
     }
 
-    if (
-        await feedsButton.isVisible().catch(() => false) ||
-        await blogsHeading.isVisible().catch(() => false)
-    ) {
-        return 'signed-in'
-    }
-
     return 'unknown'
 }
-
