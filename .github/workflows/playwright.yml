@@ -1,14 +1,13 @@
-name: Playwright Tests
+ame: Playwright Tests
 
 on:
   push:
     branches: [main, master]
   pull_request:
     branches: [main, master]
-  # Run it by hand from the Actions tab
   workflow_dispatch:
 
-# The tests change shared data on QA (create, map, delete), so never run two at once
+# Prevent simultaneous runs because tests modify shared QA data.
 concurrency:
   group: playwright-qa
   cancel-in-progress: false
@@ -20,27 +19,27 @@ jobs:
 
     env:
       CI: 'true'
-      # Environment under test (repository variable; defaults to qa-growth-services2)
       BASE_URL: ${{ vars.BASE_URL || 'https://qa-growth-services2.whitecoats.com' }}
-      # Upload files committed to the repo instead of the local Downloads folder
       TEST_DATA_DIR: test-data
-      # Optional: Microsoft account without MFA for unattended sign-in
       MS_USERNAME: ${{ secrets.MS_USERNAME }}
       MS_PASSWORD: ${{ secrets.MS_PASSWORD }}
 
     steps:
+      # 1. Checkout repository
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # 2. Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: lts/*
 
+      # 3. Install dependencies
       - name: Install dependencies
         run: npm ci
 
-      # Codes already mapped/uploaded in earlier runs (automation-data/*.json), so runs don't reuse them
+      # 4. Restore previously saved test data
       - name: Restore saved code lists
         uses: actions/cache/restore@v4
         with:
@@ -50,58 +49,99 @@ jobs:
           key: automation-data-${{ github.run_id }}
           restore-keys: automation-data-
 
-      # Saved signed-in session, created locally (see CI-SETUP.md)
+      # 5. Restore saved Microsoft authentication session
       - name: Write saved session
         env:
           PLAYWRIGHT_AUTH_STATE: ${{ secrets.PLAYWRIGHT_AUTH_STATE }}
         run: |
           mkdir -p automation-data
-          if [ -n "$PLAYWRIGHT_AUTH_STATE" ]; then
-            echo "$PLAYWRIGHT_AUTH_STATE" | base64 --decode > automation-data/auth.json
-          else
-            echo "::warning::PLAYWRIGHT_AUTH_STATE secret is not set; sign-in will need MS_USERNAME/MS_PASSWORD"
+
+          if [ -z "$PLAYWRIGHT_AUTH_STATE" ]; then
+            echo "::error::PLAYWRIGHT_AUTH_STATE secret is missing."
+            exit 1
           fi
 
-      # Fails with a clear message if AZURE_CREDENTIALS is missing or incomplete (values are not printed)
+          printf '%s' "$PLAYWRIGHT_AUTH_STATE" |
+            tr -d '[:space:]' |
+            base64 --decode > automation-data/auth.json
+
+          if ! jq -e '.cookies and .origins' automation-data/auth.json > /dev/null; then
+            echo "::error::Invalid Playwright authentication state."
+            exit 1
+          fi
+
+          echo "Authentication session restored successfully."
+
+      # 6. Validate Azure credentials
       - name: Check Azure credentials secret
         env:
           AZURE_CREDENTIALS: ${{ secrets.AZURE_CREDENTIALS }}
         run: |
           if [ -z "$AZURE_CREDENTIALS" ]; then
-            echo "::error::Secret AZURE_CREDENTIALS is not set for this repository (Settings > Secrets and variables > Actions). See CI-SETUP.md."
+            echo "::error::AZURE_CREDENTIALS secret is missing."
             exit 1
           fi
-          if ! echo "$AZURE_CREDENTIALS" | jq -e . > /dev/null 2>&1; then
-            echo "::error::Secret AZURE_CREDENTIALS is not valid JSON. It must be the JSON object shown in CI-SETUP.md."
-            exit 1
-          fi
-          missing=""
-          for key in clientId clientSecret subscriptionId tenantId; do
-            if [ -z "$(echo "$AZURE_CREDENTIALS" | jq -r --arg k "$key" '.[$k] // empty')" ]; then missing="$missing $key"; fi
-          done
-          if [ -n "$missing" ]; then
-            echo "::error::Secret AZURE_CREDENTIALS is missing:$missing"
-            exit 1
-          fi
-          echo "AZURE_CREDENTIALS has clientId, clientSecret, subscriptionId and tenantId"
 
+          if ! echo "$AZURE_CREDENTIALS" | jq -e . > /dev/null 2>&1; then
+            echo "::error::AZURE_CREDENTIALS is not valid JSON."
+            exit 1
+          fi
+
+          for key in clientId clientSecret subscriptionId tenantId; do
+            if [ -z "$(echo "$AZURE_CREDENTIALS" | jq -r --arg k "$key" '.[$k] // empty')" ]; then
+              echo "::error::AZURE_CREDENTIALS is missing $key."
+              exit 1
+            fi
+          done
+
+          echo "Azure credentials validated successfully."
+
+      # 7. Login to Azure
       - name: Azure Login
         uses: azure/login@v2
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
 
+      # 8. Debug environment and project files
+      - name: Debug Playwright environment
+        run: |
+          echo "BASE_URL=$BASE_URL"
+          echo "CI=$CI"
+          echo "TEST_DATA_DIR=$TEST_DATA_DIR"
+          echo "Current directory:"
+          pwd
+
+          echo "Project files:"
+          ls -la
+
+          echo "Helper files:"
+          ls -la tests/helpers
+
+          echo "Authentication file:"
+          if [ -f automation-data/auth.json ]; then
+            echo "auth.json exists"
+          else
+            echo "::error::auth.json is missing"
+            exit 1
+          fi
+
+      # 9. Run Playwright tests using Azure Playwright Workspaces
       - name: Run Playwright tests
         env:
           RAW_SERVICE_URL: ${{ vars.PLAYWRIGHT_SERVICE_URL }}
         run: |
-          # Remove any spaces or line breaks pasted into the variable (they break the browser URL)
           export PLAYWRIGHT_SERVICE_URL="$(printf '%s' "$RAW_SERVICE_URL" | tr -d '[:space:]')"
+
           if [ -z "$PLAYWRIGHT_SERVICE_URL" ]; then
-            echo "::error::Repository variable PLAYWRIGHT_SERVICE_URL is not set (Settings > Secrets and variables > Actions > Variables)."
+            echo "::error::PLAYWRIGHT_SERVICE_URL repository variable is missing."
             exit 1
           fi
-          npx playwright test --config=playwright.service.config.js --workers=${{ vars.PLAYWRIGHT_WORKERS || '2' }}
 
+          npx playwright test \
+            --config=playwright.service.config.js \
+            --workers=${{ vars.PLAYWRIGHT_WORKERS || '2' }}
+
+      # 10. Save test data for the next run
       - name: Save code lists for the next run
         if: ${{ !cancelled() }}
         uses: actions/cache/save@v4
@@ -111,10 +151,12 @@ jobs:
             !automation-data/auth.json
           key: automation-data-${{ github.run_id }}
 
+      # 11. Remove authentication session
       - name: Remove saved session
         if: ${{ always() }}
         run: rm -f automation-data/auth.json
 
+      # 12. Upload Playwright HTML report
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
