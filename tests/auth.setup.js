@@ -19,8 +19,34 @@ setup('sign in', async ({ browser }) => {
 
     await page.goto(`${BASE_URL}/`)
     await page.waitForLoadState('domcontentloaded')
-    const state = await detectLoginState(page)
-    console.log(`App login state: ${state}`)
+   const state = await detectLoginState(page)
+
+console.log(`App login state: ${state}`)
+console.log('========== AUTH PAGE DIAGNOSTICS ==========')
+console.log('URL:', page.url())
+console.log('Title:', await page.title())
+
+console.log(
+    'Body text:',
+    (await page.locator('body').innerText()).slice(0, 3000)
+)
+
+console.log(
+    'Visible headings:',
+    await page.locator('h1, h2, [role="heading"]').allTextContents()
+)
+
+console.log(
+    'Visible buttons:',
+    await page.getByRole('button').allTextContents()
+)
+
+console.log(
+    'Links:',
+    await page.getByRole('link').allTextContents()
+)
+
+console.log('==========================================')
 
     const host = new URL(BASE_URL).host
     const backInApp = url => url.host === host && !url.pathname.includes('/login')
