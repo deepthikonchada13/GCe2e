@@ -1,4 +1,4 @@
-ame: Playwright Tests
+Name: Playwright Tests
 
 on:
   push:
