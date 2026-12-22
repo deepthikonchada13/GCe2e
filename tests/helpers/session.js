@@ -17,18 +17,38 @@ export async function login(page) {
     await page.goto(`${BASE_URL}/`)
     await page.waitForLoadState('domcontentloaded')
 
+    await page.waitForTimeout(5000)
+
     const state = await detectLoginState(page)
-
-
-    
 
     console.log('========== LOGIN DEBUG ==========')
     console.log('URL:', page.url())
+    console.log('Title:', await page.title())
     console.log('Login state:', state)
-    console.log('Auth file exists:', fs.existsSync(AUTH_FILE))
+
+    console.log(
+        'Feeds button count:',
+        await page.getByRole('button', { name: 'Feeds' }).count()
+    )
+
+    console.log(
+        'Organization SSO link count:',
+        await page.getByRole('link', {
+            name: /Sign in with organization/
+        }).count()
+    )
+
+    console.log(
+        'Username textbox count:',
+        await page.getByRole('textbox', { name: 'Username:' }).count()
+    )
+
+    console.log(
+        'Page body text:',
+        (await page.locator('body').innerText()).slice(0, 1500)
+    )
 
     const cookies = await page.context().cookies(BASE_URL)
-    console.log('Application cookie count:', cookies.length)
     console.log('Cookie names:', cookies.map(c => c.name))
 
     console.log('=================================')
@@ -39,7 +59,7 @@ export async function login(page) {
     throw new Error(
         `Not signed in to ${BASE_URL}. Login state: ${state}.`
     )
-
+}
     
 
     

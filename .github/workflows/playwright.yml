@@ -2,20 +2,25 @@ name: Playwright Tests
 
 on:
   push:
-    branches: [main, master]
+    branches:
+      - main
+      - master
   pull_request:
-    branches: [main, master]
+    branches:
+      - main
+      - master
   workflow_dispatch:
 
-# Prevent simultaneous runs because tests modify shared QA data.
+# Avoid parallel executions because tests modify shared QA data.
 concurrency:
   group: playwright-qa
   cancel-in-progress: false
 
 jobs:
   test:
-    timeout-minutes: 90
+    name: Execute Playwright Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 90
 
     env:
       CI: 'true'
@@ -25,22 +30,22 @@ jobs:
       MS_PASSWORD: ${{ secrets.MS_PASSWORD }}
 
     steps:
-      # 1. Checkout repository
+      # 1. Checkout source code
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Setup Node.js
+      # 2. Configure Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: lts/*
 
-      # 3. Install dependencies
+      # 3. Install project dependencies
       - name: Install dependencies
         run: npm ci
 
       # 4. Restore previously saved test data
-      - name: Restore saved code lists
+      - name: Restore test data cache
         uses: actions/cache/restore@v4
         with:
           path: |
@@ -49,8 +54,8 @@ jobs:
           key: automation-data-${{ github.run_id }}
           restore-keys: automation-data-
 
-      # 5. Restore saved Microsoft authentication session
-      - name: Write saved session
+      # 5. Restore Microsoft authentication session
+      - name: Restore authentication session
         env:
           PLAYWRIGHT_AUTH_STATE: ${{ secrets.PLAYWRIGHT_AUTH_STATE }}
         run: |
@@ -72,8 +77,8 @@ jobs:
 
           echo "Authentication session restored successfully."
 
-      # 6. Validate Azure credentials
-      - name: Check Azure credentials secret
+      # 6. Validate Azure service principal credentials
+      - name: Validate Azure credentials
         env:
           AZURE_CREDENTIALS: ${{ secrets.AZURE_CREDENTIALS }}
         run: |
@@ -83,7 +88,7 @@ jobs:
           fi
 
           if ! echo "$AZURE_CREDENTIALS" | jq -e . > /dev/null 2>&1; then
-            echo "::error::AZURE_CREDENTIALS is not valid JSON."
+            echo "::error::AZURE_CREDENTIALS contains invalid JSON."
             exit 1
           fi
 
@@ -96,37 +101,37 @@ jobs:
 
           echo "Azure credentials validated successfully."
 
-      # 7. Login to Azure
-      - name: Azure Login
+      # 7. Authenticate with Azure
+      - name: Login to Azure
         uses: azure/login@v2
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
 
-      # 8. Debug environment and project files
-      - name: Debug Playwright environment
+      # 8. Verify environment variables and project files
+      - name: Verify test environment
         run: |
           echo "BASE_URL=$BASE_URL"
           echo "CI=$CI"
           echo "TEST_DATA_DIR=$TEST_DATA_DIR"
-          echo "Current directory:"
+
+          echo "Project directory:"
           pwd
 
           echo "Project files:"
           ls -la
 
-          echo "Helper files:"
+          echo "Test helper files:"
           ls -la tests/helpers
 
-          echo "Authentication file:"
           if [ -f automation-data/auth.json ]; then
-            echo "auth.json exists"
+            echo "Authentication file found."
           else
-            echo "::error::auth.json is missing"
+            echo "::error::Authentication file is missing."
             exit 1
           fi
 
-      # 9. Run Playwright tests using Azure Playwright Workspaces
-      - name: Run Playwright tests
+      # 9. Execute tests using Azure Playwright Workspaces
+      - name: Run Playwright tests in headed mode
         env:
           RAW_SERVICE_URL: ${{ vars.PLAYWRIGHT_SERVICE_URL }}
         run: |
@@ -141,8 +146,8 @@ jobs:
             --config=playwright.service.config.js \
             --workers=${{ vars.PLAYWRIGHT_WORKERS || '2' }}
 
-      # 10. Save test data for the next run
-      - name: Save code lists for the next run
+      # 10. Save updated test data
+      - name: Save test data cache
         if: ${{ !cancelled() }}
         uses: actions/cache/save@v4
         with:
@@ -151,13 +156,13 @@ jobs:
             !automation-data/auth.json
           key: automation-data-${{ github.run_id }}
 
-      # 11. Remove authentication session
-      - name: Remove saved session
+      # 11. Remove temporary authentication data
+      - name: Clean up authentication session
         if: ${{ always() }}
         run: rm -f automation-data/auth.json
 
-      # 12. Upload Playwright HTML report
-      - name: Upload Playwright report
+      # 12. Publish Playwright HTML report
+      - name: Upload Playwright test report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
